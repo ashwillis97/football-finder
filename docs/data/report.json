@@ -1,6 +1,6 @@
 {
  "premier-league": {
-  "fixtures": 259,
+  "fixtures": 251,
   "months": {
    "january": 49,
    "february": 41,
@@ -52,11 +52,11 @@
   "unlocated": []
  },
  "national-league": {
-  "fixtures": 316,
+  "fixtures": 323,
   "months": {
-   "january": 67,
-   "february": 72,
-   "march": 72,
+   "january": 68,
+   "february": 76,
+   "march": 74,
    "april": 48
   },
   "clubs": 24,
@@ -79,7 +79,7 @@
   "fixtures": 331,
   "months": {
    "january": 76,
-   "february": 72,
+   "february": 73,
    "march": 72,
    "april": 48
   },
@@ -136,14 +136,14 @@
   "unlocated": []
  },
  "northern-premier-league-east-division": {
-  "fixtures": 233,
+  "fixtures": 211,
   "months": {
-   "january": 56,
-   "february": 44,
-   "march": 55,
-   "april": 33
+   "january": 51,
+   "february": 40,
+   "march": 50,
+   "april": 30
   },
-  "clubs": 22,
+  "clubs": 21,
   "missing_grounds": 0,
   "unlocated": []
  },
@@ -174,7 +174,7 @@
  "isthmian-football-league-north-division": {
   "fixtures": 248,
   "months": {
-   "january": 56,
+   "january": 57,
    "february": 55,
    "march": 55,
    "april": 33
@@ -184,7 +184,7 @@
   "unlocated": []
  },
  "isthmian-football-league-south-central-division": {
-  "fixtures": 249,
+  "fixtures": 248,
   "months": {
    "january": 57,
    "february": 55,
@@ -220,7 +220,7 @@
   "unlocated": []
  },
  "southern-football-league-division-one-south": {
-  "fixtures": 238,
+  "fixtures": 237,
   "months": {
    "january": 59,
    "february": 45,
@@ -268,9 +268,9 @@
   "unlocated": []
  },
  "essex-senior-league": {
-  "fixtures": 207,
+  "fixtures": 205,
   "months": {
-   "january": 49,
+   "january": 50,
    "february": 41,
    "march": 41,
    "april": 29
@@ -304,11 +304,11 @@
   "unlocated": []
  },
  "northern-counties-east-league-premier-division": {
-  "fixtures": 167,
+  "fixtures": 170,
   "months": {
    "january": 42,
-   "february": 42,
-   "march": 33,
+   "february": 43,
+   "march": 36,
    "april": 10
   },
   "clubs": 20,
@@ -390,11 +390,11 @@
   "unlocated": []
  },
  "northern-counties-east-league-division-one": {
-  "fixtures": 192,
+  "fixtures": 194,
   "months": {
    "january": 50,
    "february": 41,
-   "march": 40,
+   "march": 43,
    "april": 20
   },
   "clubs": 21,
@@ -439,9 +439,9 @@
   "unlocated": []
  },
  "womens-super-league-two": {
-  "fixtures": 84,
+  "fixtures": 85,
   "months": {
-   "january": 24,
+   "january": 25,
    "february": 12,
    "march": 18,
    "april": 12,
@@ -452,7 +452,7 @@
   "unlocated": []
  },
  "womens-national-league-north": {
-  "fixtures": 60,
+  "fixtures": 61,
   "months": {
    "january": 12,
    "february": 18,
@@ -485,9 +485,9 @@
   "unlocated": []
  },
  "efl-trophy": {
-  "fixtures": 10,
+  "fixtures": 7,
   "months": {},
-  "clubs": 20,
+  "clubs": 14,
   "missing_grounds": 0,
   "unlocated": []
  },
