@@ -1,6 +1,6 @@
 {
  "premier-league": {
-  "fixtures": 251,
+  "fixtures": 250,
   "months": {
    "january": 49,
    "february": 41,
@@ -76,7 +76,7 @@
   "unlocated": []
  },
  "national-league-south": {
-  "fixtures": 331,
+  "fixtures": 330,
   "months": {
    "january": 76,
    "february": 73,
@@ -124,9 +124,9 @@
   "unlocated": []
  },
  "southern-football-league-premier-south-division": {
-  "fixtures": 234,
+  "fixtures": 235,
   "months": {
-   "january": 57,
+   "january": 58,
    "february": 44,
    "march": 54,
    "april": 33
@@ -136,7 +136,7 @@
   "unlocated": []
  },
  "northern-premier-league-east-division": {
-  "fixtures": 211,
+  "fixtures": 212,
   "months": {
    "january": 51,
    "february": 40,
@@ -196,7 +196,7 @@
   "unlocated": []
  },
  "isthmian-football-league-south-east-division": {
-  "fixtures": 244,
+  "fixtures": 245,
   "months": {
    "january": 55,
    "february": 55,
@@ -220,9 +220,9 @@
   "unlocated": []
  },
  "southern-football-league-division-one-south": {
-  "fixtures": 237,
+  "fixtures": 241,
   "months": {
-   "january": 59,
+   "january": 63,
    "february": 45,
    "march": 55,
    "april": 32
@@ -520,7 +520,7 @@
   "unlocated": []
  },
  "club_pages": {
-  "fetched_this_run": 0,
+  "fetched_this_run": 51,
   "not_yet_fetched": 0,
   "page_has_no_ground_info": []
  },
