@@ -1,6 +1,6 @@
 {
  "premier-league": {
-  "fixtures": 241,
+  "fixtures": 240,
   "months": {
    "january": 49,
    "february": 41,
@@ -220,7 +220,7 @@
   "unlocated": []
  },
  "southern-football-league-division-one-south": {
-  "fixtures": 231,
+  "fixtures": 232,
   "months": {
    "january": 64,
    "february": 45,
@@ -232,12 +232,12 @@
   "unlocated": []
  },
  "combined-counties-league-premier-division-north": {
-  "fixtures": 191,
+  "fixtures": 192,
   "months": {
    "january": 51,
    "february": 41,
    "march": 50,
-   "april": 18
+   "april": 19
   },
   "clubs": 20,
   "missing_grounds": 0,
@@ -316,11 +316,11 @@
   "unlocated": []
  },
  "southern-counties-east-league-premier-division": {
-  "fixtures": 162,
+  "fixtures": 169,
   "months": {
    "january": 40,
-   "february": 27,
-   "march": 32,
+   "february": 32,
+   "march": 34,
    "april": 36
   },
   "clubs": 18,
@@ -452,7 +452,7 @@
   "unlocated": []
  },
  "womens-national-league-north": {
-  "fixtures": 61,
+  "fixtures": 55,
   "months": {
    "january": 12,
    "february": 18,
@@ -464,16 +464,17 @@
   "unlocated": []
  },
  "womens-national-league-south": {
-  "fixtures": 6,
+  "fixtures": 0,
   "months": {},
-  "clubs": 12,
+  "clubs": 0,
   "missing_grounds": 0,
-  "unlocated": []
+  "unlocated": [],
+  "carried_over_from_last_run": true
  },
  "fa-cup": {
-  "fixtures": 3,
+  "fixtures": 1,
   "months": {},
-  "clubs": 6,
+  "clubs": 2,
   "missing_grounds": 0,
   "unlocated": []
  },
@@ -499,9 +500,9 @@
   "unlocated": []
  },
  "fa-vase": {
-  "fixtures": 4,
+  "fixtures": 5,
   "months": {},
-  "clubs": 8,
+  "clubs": 10,
   "missing_grounds": 0,
   "unlocated": []
  },
@@ -525,11 +526,9 @@
   "page_has_no_ground_info": []
  },
  "low_confidence_places": [
-  "Cheltenham Town (Kayte Lane Stadium, Bishop's Cleeve)",
   "Eagles Land Benfica (Prest park, School Lane Amersham, Buckinghamshire,)",
   "Huddersfield Town (Stafflex Arena (Storthes Hall), Huddersfield)",
   "Peterborough United (JJ Mac Stadium Abbey Lawn, Bourne, Lincolnshire)",
-  "Plymouth Argyle (Manadon Sports Hub, Plymouth)",
   "Stoke City (Wellbeing Park, Stone, Staffordshire)"
  ],
  "bad_postcodes": [
