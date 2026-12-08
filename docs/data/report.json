@@ -13,10 +13,10 @@
   "unlocated": []
  },
  "championship": {
-  "fixtures": 325,
+  "fixtures": 324,
   "months": {
    "january": 60,
-   "february": 61,
+   "february": 60,
    "march": 60,
    "april": 72,
    "may": 12
@@ -39,7 +39,7 @@
   "unlocated": []
  },
  "league-two": {
-  "fixtures": 340,
+  "fixtures": 339,
   "months": {
    "january": 72,
    "february": 62,
@@ -76,7 +76,7 @@
   "unlocated": []
  },
  "national-league-south": {
-  "fixtures": 320,
+  "fixtures": 319,
   "months": {
    "january": 76,
    "february": 73,
@@ -112,7 +112,7 @@
   "unlocated": []
  },
  "southern-football-league-premier-central-division": {
-  "fixtures": 232,
+  "fixtures": 231,
   "months": {
    "january": 60,
    "february": 45,
@@ -136,15 +136,15 @@
   "unlocated": []
  },
  "northern-premier-league-east-division": {
-  "fixtures": 204,
+  "fixtures": 205,
   "months": {
    "january": 53,
    "february": 40,
    "march": 50,
    "april": 30
   },
-  "clubs": 21,
-  "missing_grounds": 0,
+  "clubs": 22,
+  "missing_grounds": 1,
   "unlocated": []
  },
  "northern-premier-league-midlands-division": {
@@ -196,9 +196,9 @@
   "unlocated": []
  },
  "isthmian-football-league-south-east-division": {
-  "fixtures": 234,
+  "fixtures": 235,
   "months": {
-   "january": 55,
+   "january": 56,
    "february": 55,
    "march": 55,
    "april": 33
@@ -268,9 +268,9 @@
   "unlocated": []
  },
  "essex-senior-league": {
-  "fixtures": 195,
+  "fixtures": 196,
   "months": {
-   "january": 50,
+   "january": 52,
    "february": 41,
    "march": 41,
    "april": 29
@@ -378,11 +378,11 @@
   "unlocated": []
  },
  "northern-league-division-two": {
-  "fixtures": 161,
+  "fixtures": 162,
   "months": {
    "january": 44,
    "february": 32,
-   "march": 26,
+   "march": 27,
    "april": 30
   },
   "clubs": 20,
@@ -472,11 +472,12 @@
   "carried_over_from_last_run": true
  },
  "fa-cup": {
-  "fixtures": 1,
+  "fixtures": 0,
   "months": {},
-  "clubs": 2,
+  "clubs": 0,
   "missing_grounds": 0,
-  "unlocated": []
+  "unlocated": [],
+  "carried_over_from_last_run": true
  },
  "efl-cup": {
   "fixtures": 4,
@@ -486,10 +487,10 @@
   "unlocated": []
  },
  "efl-trophy": {
-  "fixtures": 7,
+  "fixtures": 16,
   "months": {},
-  "clubs": 14,
-  "missing_grounds": 0,
+  "clubs": 32,
+  "missing_grounds": 6,
   "unlocated": []
  },
  "fa-trophy": {
