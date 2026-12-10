@@ -13,7 +13,7 @@
   "unlocated": []
  },
  "championship": {
-  "fixtures": 316,
+  "fixtures": 312,
   "months": {
    "january": 60,
    "february": 60,
@@ -26,7 +26,7 @@
   "unlocated": []
  },
  "league-one": {
-  "fixtures": 343,
+  "fixtures": 342,
   "months": {
    "january": 74,
    "february": 61,
@@ -52,7 +52,7 @@
   "unlocated": []
  },
  "national-league": {
-  "fixtures": 301,
+  "fixtures": 297,
   "months": {
    "january": 68,
    "february": 72,
@@ -112,10 +112,10 @@
   "unlocated": []
  },
  "southern-football-league-premier-central-division": {
-  "fixtures": 230,
+  "fixtures": 231,
   "months": {
    "january": 62,
-   "february": 45,
+   "february": 46,
    "march": 55,
    "april": 33
   },
@@ -124,9 +124,9 @@
   "unlocated": []
  },
  "southern-football-league-premier-south-division": {
-  "fixtures": 224,
+  "fixtures": 226,
   "months": {
-   "january": 58,
+   "january": 60,
    "february": 44,
    "march": 54,
    "april": 33
@@ -208,10 +208,10 @@
   "unlocated": []
  },
  "southern-football-league-division-one-central": {
-  "fixtures": 224,
+  "fixtures": 226,
   "months": {
-   "january": 57,
-   "february": 44,
+   "january": 58,
+   "february": 45,
    "march": 55,
    "april": 33
   },
@@ -220,7 +220,7 @@
   "unlocated": []
  },
  "southern-football-league-division-one-south": {
-  "fixtures": 231,
+  "fixtures": 230,
   "months": {
    "january": 64,
    "february": 45,
@@ -244,7 +244,7 @@
   "unlocated": []
  },
  "combined-counties-league-premier-division-south": {
-  "fixtures": 188,
+  "fixtures": 187,
   "months": {
    "january": 53,
    "february": 40,
@@ -268,7 +268,7 @@
   "unlocated": []
  },
  "essex-senior-league": {
-  "fixtures": 195,
+  "fixtures": 192,
   "months": {
    "january": 51,
    "february": 42,
@@ -472,12 +472,11 @@
   "carried_over_from_last_run": true
  },
  "fa-cup": {
-  "fixtures": 0,
+  "fixtures": 32,
   "months": {},
-  "clubs": 0,
+  "clubs": 64,
   "missing_grounds": 0,
-  "unlocated": [],
-  "carried_over_from_last_run": true
+  "unlocated": []
  },
  "efl-cup": {
   "fixtures": 4,
