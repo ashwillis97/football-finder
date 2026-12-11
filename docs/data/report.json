@@ -13,7 +13,7 @@
   "unlocated": []
  },
  "championship": {
-  "fixtures": 312,
+  "fixtures": 311,
   "months": {
    "january": 60,
    "february": 60,
@@ -88,7 +88,7 @@
   "unlocated": []
  },
  "northern-premier-league-premier-division": {
-  "fixtures": 229,
+  "fixtures": 228,
   "months": {
    "january": 62,
    "february": 44,
@@ -136,7 +136,7 @@
   "unlocated": []
  },
  "northern-premier-league-east-division": {
-  "fixtures": 204,
+  "fixtures": 203,
   "months": {
    "january": 53,
    "february": 40,
@@ -160,7 +160,7 @@
   "unlocated": []
  },
  "northern-premier-league-west-division": {
-  "fixtures": 225,
+  "fixtures": 224,
   "months": {
    "january": 58,
    "february": 43,
@@ -172,7 +172,7 @@
   "unlocated": []
  },
  "isthmian-football-league-north-division": {
-  "fixtures": 236,
+  "fixtures": 235,
   "months": {
    "january": 58,
    "february": 55,
@@ -268,7 +268,7 @@
   "unlocated": []
  },
  "essex-senior-league": {
-  "fixtures": 192,
+  "fixtures": 191,
   "months": {
    "january": 51,
    "february": 42,
@@ -282,9 +282,9 @@
  "hellenic-league-premier-division": {
   "fixtures": 193,
   "months": {
-   "january": 52,
+   "january": 51,
    "february": 32,
-   "march": 41,
+   "march": 42,
    "april": 38
   },
   "clubs": 20,
@@ -316,7 +316,7 @@
   "unlocated": []
  },
  "southern-counties-east-league-premier-division": {
-  "fixtures": 169,
+  "fixtures": 168,
   "months": {
    "january": 40,
    "february": 32,
@@ -352,14 +352,14 @@
   "unlocated": []
  },
  "united-counties-league-premier-division-south": {
-  "fixtures": 24,
+  "fixtures": 23,
   "months": {},
   "clubs": 18,
   "missing_grounds": 0,
   "unlocated": []
  },
  "combined-counties-league-division-one": {
-  "fixtures": 196,
+  "fixtures": 195,
   "months": {
    "january": 54,
    "february": 45,
@@ -390,7 +390,7 @@
   "unlocated": []
  },
  "northern-counties-east-league-division-one": {
-  "fixtures": 184,
+  "fixtures": 183,
   "months": {
    "january": 50,
    "february": 41,
@@ -416,7 +416,7 @@
  "united-counties-league-division-one": {
   "fixtures": 208,
   "months": {
-   "january": 56,
+   "january": 57,
    "february": 42,
    "march": 44,
    "april": 33
@@ -426,7 +426,7 @@
   "unlocated": []
  },
  "womens-super-league": {
-  "fixtures": 105,
+  "fixtures": 103,
   "months": {
    "january": 28,
    "february": 14,
