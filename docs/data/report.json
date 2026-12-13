@@ -1,6 +1,6 @@
 {
  "premier-league": {
-  "fixtures": 236,
+  "fixtures": 231,
   "months": {
    "january": 49,
    "february": 41,
@@ -13,7 +13,7 @@
   "unlocated": []
  },
  "championship": {
-  "fixtures": 301,
+  "fixtures": 300,
   "months": {
    "january": 60,
    "february": 60,
@@ -136,19 +136,19 @@
   "unlocated": []
  },
  "northern-premier-league-east-division": {
-  "fixtures": 198,
+  "fixtures": 195,
   "months": {
    "january": 54,
    "february": 40,
    "march": 50,
    "april": 30
   },
-  "clubs": 22,
-  "missing_grounds": 1,
+  "clubs": 21,
+  "missing_grounds": 0,
   "unlocated": []
  },
  "northern-premier-league-midlands-division": {
-  "fixtures": 213,
+  "fixtures": 212,
   "months": {
    "january": 56,
    "february": 44,
@@ -295,16 +295,16 @@
   "fixtures": 161,
   "months": {
    "january": 45,
-   "february": 33,
-   "march": 32,
-   "april": 29
+   "february": 34,
+   "march": 34,
+   "april": 28
   },
   "clubs": 21,
   "missing_grounds": 0,
   "unlocated": []
  },
  "northern-counties-east-league-premier-division": {
-  "fixtures": 152,
+  "fixtures": 147,
   "months": {
    "january": 42,
    "february": 43,
@@ -328,12 +328,12 @@
   "unlocated": []
  },
  "spartan-south-midlands-league-premier-division": {
-  "fixtures": 190,
+  "fixtures": 194,
   "months": {
    "january": 50,
    "february": 35,
-   "march": 56,
-   "april": 30
+   "march": 58,
+   "april": 32
   },
   "clubs": 20,
   "missing_grounds": 0,
@@ -371,14 +371,14 @@
   "unlocated": []
  },
  "hellenic-league-division-one": {
-  "fixtures": 18,
+  "fixtures": 17,
   "months": {},
   "clubs": 18,
   "missing_grounds": 0,
   "unlocated": []
  },
  "northern-league-division-two": {
-  "fixtures": 156,
+  "fixtures": 153,
   "months": {
    "january": 44,
    "february": 32,
@@ -390,7 +390,7 @@
   "unlocated": []
  },
  "northern-counties-east-league-division-one": {
-  "fixtures": 180,
+  "fixtures": 174,
   "months": {
    "january": 50,
    "february": 41,
@@ -414,7 +414,7 @@
   "unlocated": []
  },
  "united-counties-league-division-one": {
-  "fixtures": 197,
+  "fixtures": 196,
   "months": {
    "january": 57,
    "february": 42,
@@ -426,7 +426,7 @@
   "unlocated": []
  },
  "womens-super-league": {
-  "fixtures": 102,
+  "fixtures": 98,
   "months": {
    "january": 28,
    "february": 14,
@@ -452,7 +452,7 @@
   "unlocated": []
  },
  "womens-national-league-north": {
-  "fixtures": 55,
+  "fixtures": 54,
   "months": {
    "january": 12,
    "february": 18,
@@ -486,10 +486,10 @@
   "unlocated": []
  },
  "efl-trophy": {
-  "fixtures": 5,
+  "fixtures": 3,
   "months": {},
-  "clubs": 10,
-  "missing_grounds": 2,
+  "clubs": 6,
+  "missing_grounds": 0,
   "unlocated": []
  },
  "fa-trophy": {
@@ -508,11 +508,12 @@
   "unlocated": []
  },
  "womens-fa-cup": {
-  "fixtures": 17,
+  "fixtures": 0,
   "months": {},
-  "clubs": 34,
-  "missing_grounds": 6,
-  "unlocated": []
+  "clubs": 0,
+  "missing_grounds": 0,
+  "unlocated": [],
+  "carried_over_from_last_run": true
  },
  "womens-league-cup": {
   "fixtures": 11,
@@ -535,5 +536,5 @@
  "bad_postcodes": [
   "JE2 4LF"
  ],
- "carried_over_matches": 32
+ "carried_over_matches": 13
 }
