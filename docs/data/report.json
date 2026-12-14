@@ -1,6 +1,6 @@
 {
  "premier-league": {
-  "fixtures": 231,
+  "fixtures": 230,
   "months": {
    "january": 49,
    "february": 41,
@@ -100,7 +100,7 @@
   "unlocated": []
  },
  "isthmian-football-league-premier-division": {
-  "fixtures": 231,
+  "fixtures": 230,
   "months": {
    "january": 62,
    "february": 56,
@@ -292,9 +292,9 @@
   "unlocated": []
  },
  "northern-league-division-one": {
-  "fixtures": 161,
+  "fixtures": 163,
   "months": {
-   "january": 45,
+   "january": 47,
    "february": 34,
    "march": 34,
    "april": 28
@@ -378,11 +378,11 @@
   "unlocated": []
  },
  "northern-league-division-two": {
-  "fixtures": 153,
+  "fixtures": 156,
   "months": {
    "january": 44,
-   "february": 32,
-   "march": 27,
+   "february": 33,
+   "march": 29,
    "april": 30
   },
   "clubs": 20,
@@ -536,5 +536,5 @@
  "bad_postcodes": [
   "JE2 4LF"
  ],
- "carried_over_matches": 13
+ "carried_over_matches": 0
 }
