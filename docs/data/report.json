@@ -52,9 +52,9 @@
   "unlocated": []
  },
  "national-league": {
-  "fixtures": 296,
+  "fixtures": 295,
   "months": {
-   "january": 68,
+   "january": 67,
    "february": 72,
    "march": 72,
    "april": 48
@@ -100,9 +100,9 @@
   "unlocated": []
  },
  "isthmian-football-league-premier-division": {
-  "fixtures": 229,
+  "fixtures": 230,
   "months": {
-   "january": 63,
+   "january": 64,
    "february": 56,
    "march": 55,
    "april": 33
@@ -124,10 +124,10 @@
   "unlocated": []
  },
  "southern-football-league-premier-south-division": {
-  "fixtures": 215,
+  "fixtures": 217,
   "months": {
-   "january": 61,
-   "february": 44,
+   "january": 62,
+   "february": 45,
    "march": 54,
    "april": 33
   },
@@ -414,10 +414,10 @@
   "unlocated": []
  },
  "united-counties-league-division-one": {
-  "fixtures": 196,
+  "fixtures": 199,
   "months": {
    "january": 57,
-   "february": 42,
+   "february": 45,
    "march": 44,
    "april": 33
   },
@@ -472,7 +472,7 @@
   "carried_over_from_last_run": true
  },
  "fa-cup": {
-  "fixtures": 34,
+  "fixtures": 40,
   "months": {},
   "clubs": 64,
   "missing_grounds": 0,
@@ -493,27 +493,25 @@
   "unlocated": []
  },
  "fa-trophy": {
-  "fixtures": 0,
+  "fixtures": 11,
   "months": {},
-  "clubs": 0,
+  "clubs": 22,
   "missing_grounds": 0,
-  "unlocated": [],
-  "carried_over_from_last_run": true
+  "unlocated": []
  },
  "fa-vase": {
-  "fixtures": 5,
+  "fixtures": 10,
   "months": {},
-  "clubs": 10,
+  "clubs": 20,
   "missing_grounds": 0,
   "unlocated": []
  },
  "womens-fa-cup": {
-  "fixtures": 0,
+  "fixtures": 16,
   "months": {},
-  "clubs": 0,
-  "missing_grounds": 0,
-  "unlocated": [],
-  "carried_over_from_last_run": true
+  "clubs": 32,
+  "missing_grounds": 1,
+  "unlocated": []
  },
  "womens-league-cup": {
   "fixtures": 11,
