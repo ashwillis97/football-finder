@@ -39,7 +39,7 @@
   "unlocated": []
  },
  "league-two": {
-  "fixtures": 327,
+  "fixtures": 326,
   "months": {
    "january": 72,
    "february": 63,
@@ -52,9 +52,9 @@
   "unlocated": []
  },
  "national-league": {
-  "fixtures": 296,
+  "fixtures": 298,
   "months": {
-   "january": 67,
+   "january": 69,
    "february": 73,
    "march": 72,
    "april": 48
@@ -64,10 +64,10 @@
   "unlocated": []
  },
  "national-league-north": {
-  "fixtures": 302,
+  "fixtures": 305,
   "months": {
-   "january": 75,
-   "february": 71,
+   "january": 77,
+   "february": 72,
    "march": 72,
    "april": 48
   },
@@ -76,11 +76,11 @@
   "unlocated": []
  },
  "national-league-south": {
-  "fixtures": 305,
+  "fixtures": 310,
   "months": {
-   "january": 76,
-   "february": 73,
-   "march": 72,
+   "january": 77,
+   "february": 76,
+   "march": 73,
    "april": 48
   },
   "clubs": 24,
@@ -136,9 +136,9 @@
   "unlocated": []
  },
  "northern-premier-league-east-division": {
-  "fixtures": 193,
+  "fixtures": 194,
   "months": {
-   "january": 54,
+   "january": 55,
    "february": 40,
    "march": 50,
    "april": 30
@@ -148,9 +148,9 @@
   "unlocated": []
  },
  "northern-premier-league-midlands-division": {
-  "fixtures": 210,
+  "fixtures": 211,
   "months": {
-   "january": 56,
+   "january": 57,
    "february": 44,
    "march": 55,
    "april": 33
@@ -472,18 +472,19 @@
   "carried_over_from_last_run": true
  },
  "fa-cup": {
-  "fixtures": 40,
+  "fixtures": 32,
   "months": {},
   "clubs": 64,
   "missing_grounds": 0,
   "unlocated": []
  },
  "efl-cup": {
-  "fixtures": 1,
+  "fixtures": 0,
   "months": {},
-  "clubs": 2,
+  "clubs": 0,
   "missing_grounds": 0,
-  "unlocated": []
+  "unlocated": [],
+  "carried_over_from_last_run": true
  },
  "efl-trophy": {
   "fixtures": 3,
@@ -514,15 +515,14 @@
   "unlocated": []
  },
  "womens-league-cup": {
-  "fixtures": 0,
+  "fixtures": 4,
   "months": {},
-  "clubs": 0,
+  "clubs": 8,
   "missing_grounds": 0,
-  "unlocated": [],
-  "carried_over_from_last_run": true
+  "unlocated": []
  },
  "club_pages": {
-  "fetched_this_run": 0,
+  "fetched_this_run": 51,
   "not_yet_fetched": 0,
   "page_has_no_ground_info": []
  },
