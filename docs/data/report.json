@@ -1,6 +1,6 @@
 {
  "premier-league": {
-  "fixtures": 225,
+  "fixtures": 221,
   "months": {
    "january": 49,
    "february": 41,
@@ -39,7 +39,7 @@
   "unlocated": []
  },
  "league-two": {
-  "fixtures": 309,
+  "fixtures": 308,
   "months": {
    "january": 64,
    "february": 64,
@@ -52,7 +52,7 @@
   "unlocated": []
  },
  "national-league": {
-  "fixtures": 287,
+  "fixtures": 284,
   "months": {
    "january": 67,
    "february": 73,
@@ -64,9 +64,9 @@
   "unlocated": []
  },
  "national-league-north": {
-  "fixtures": 293,
+  "fixtures": 292,
   "months": {
-   "january": 77,
+   "january": 76,
    "february": 72,
    "march": 72,
    "april": 48
@@ -196,9 +196,9 @@
   "unlocated": []
  },
  "isthmian-football-league-south-east-division": {
-  "fixtures": 210,
+  "fixtures": 211,
   "months": {
-   "january": 56,
+   "january": 57,
    "february": 55,
    "march": 55,
    "april": 33
@@ -280,10 +280,10 @@
   "unlocated": []
  },
  "hellenic-league-premier-division": {
-  "fixtures": 173,
+  "fixtures": 174,
   "months": {
    "january": 52,
-   "february": 31,
+   "february": 32,
    "march": 42,
    "april": 38
   },
@@ -328,11 +328,11 @@
   "unlocated": []
  },
  "spartan-south-midlands-league-premier-division": {
-  "fixtures": 184,
+  "fixtures": 182,
   "months": {
-   "january": 50,
+   "january": 47,
    "february": 35,
-   "march": 58,
+   "march": 59,
    "april": 32
   },
   "clubs": 20,
@@ -402,7 +402,7 @@
   "unlocated": []
  },
  "southern-counties-east-league-first-division": {
-  "fixtures": 147,
+  "fixtures": 146,
   "months": {
    "january": 39,
    "february": 33,
@@ -426,7 +426,7 @@
   "unlocated": []
  },
  "womens-super-league": {
-  "fixtures": 96,
+  "fixtures": 91,
   "months": {
    "january": 28,
    "february": 14,
@@ -439,7 +439,7 @@
   "unlocated": []
  },
  "womens-super-league-two": {
-  "fixtures": 84,
+  "fixtures": 79,
   "months": {
    "january": 24,
    "february": 12,
@@ -500,10 +500,10 @@
   "unlocated": []
  },
  "fa-vase": {
-  "fixtures": 10,
+  "fixtures": 11,
   "months": {},
-  "clubs": 20,
-  "missing_grounds": 0,
+  "clubs": 22,
+  "missing_grounds": 1,
   "unlocated": []
  },
  "womens-fa-cup": {
