@@ -27,83 +27,87 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <style>
+  /* Type scale: 14px small, 16px text, 20px figures, 26px headings, plus the site name. Keep to these. */
   :root {
-    --bg: #ffffff; --tint: #f3f5f2; --ink: #101512; --muted: #626c66; --line: #dfe3df;
-    --accent: #0a7a3d; --accent-ink: #ffffff; --women: #7a2bd6;
+    --bg: #ffffff; --tint: #f3f5f2; --ink: #101512; --muted: #59635d; --line: #dfe3df;
+    --accent: #0a7a3d; --accent-ink: #ffffff; --women: #f5c400; --pitch: #0d1a12; --go: #3fc07a;
+    --small: .875rem; --figure: 1.25rem; --heading: 1.625rem;
     --display: "Bebas Neue", "Arial Narrow", Impact, sans-serif;
   }
   @media (prefers-color-scheme: dark) {
-    :root { --bg: #0f1411; --tint: #18201b; --ink: #f0f3f0; --muted: #98a39b; --line: #2a342d;
-            --accent: #3fc07a; --accent-ink: #07130b; --women: #b690f5; }
+    :root { --bg: #0f1411; --tint: #18201b; --ink: #f0f3f0; --muted: #a3ada6; --line: #2a342d;
+            --accent: #3fc07a; --accent-ink: #07130b; }
   }
   * { box-sizing: border-box; border-radius: 0; }
   html { -webkit-text-size-adjust: 100%; }
   body { margin: 0; font: 16px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--ink); }
 
-  .bar { background: #0d1a12; color: #fff; padding: 34px 32px 30px; border-bottom: 6px solid #3fc07a; }
-  .bar h1 { margin: 0; font: 400 clamp(2.6rem, 7vw, 4.4rem)/.95 var(--display); letter-spacing: .05em; }
-  .bar h1 span { color: #3fc07a; }
-  .bar p { margin: 14px 0 0; color: #c9d4cc; font-size: 1.02rem; max-width: 46ch; }
-  @media (max-width: 640px) { .bar { padding: 26px 24px 24px; } }
+  /* Header: the search is the first thing to do, so it is the only thing in green */
+  .bar { background: var(--pitch); color: #fff; padding: 30px 32px 32px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 560px); gap: 24px 64px; align-items: end; }
+  .bar h1 { margin: 0; font: 400 clamp(2.8rem, 6vw, 4.4rem)/.95 var(--display); letter-spacing: .04em; }
+  .bar .intro { margin: 10px 0 0; color: #d5ded8; max-width: 44ch; }
+  @media (max-width: 900px) { .bar { grid-template-columns: 1fr; padding: 22px 24px 24px; gap: 22px; } }
 
-  .layout { display: grid; grid-template-columns: minmax(340px, 420px) 1fr; align-items: start; }
-  @media (max-width: 900px) { .layout { grid-template-columns: 1fr; } }
-
-  .side { padding: 40px 32px 56px; min-width: 0; }
-  @media (max-width: 900px) { .side { padding: 36px 24px 48px; } }
-
-  label { display: block; font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin: 0 0 6px; }
-  input[type=text], input[type=date], select {
-    width: 100%; padding: 10px 0; font: inherit; color: var(--ink); background: transparent;
-    border: 0; border-bottom: 2px solid var(--ink); outline: none; appearance: none; -webkit-appearance: none;
-  }
+  label { display: block; font-size: var(--small); font-weight: 600; color: var(--muted); margin: 0 0 6px; }
+  input[type=text], input[type=date], select { width: 100%; font: inherit; color: var(--ink); outline: none; appearance: none; -webkit-appearance: none; }
+  input[type=date], select { padding: 10px 0; min-height: 3rem; background: transparent; border: 0; border-bottom: 2px solid var(--ink); }
   select { background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%);
            background-position: calc(100% - 10px) 55%, calc(100% - 5px) 55%; background-size: 5px 5px; background-repeat: no-repeat; padding-right: 24px; }
-  input:focus-visible, select:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
-  input[type=range] { width: 100%; accent-color: var(--accent); margin: 14px 0 0; }
-  input[type=date] { color-scheme: light dark; display: block; min-height: 3rem; text-align: left; }
+  select option { background: var(--bg); color: var(--ink); }
+  a:focus-visible, input:focus-visible, select:focus-visible, button:focus-visible, summary:focus-visible, li.match:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .bar :focus-visible { outline-color: #fff; }
+  input[type=date] { color-scheme: light dark; display: block; text-align: left; }
   input[type=date]::-webkit-date-and-time-value { text-align: left; }
+  button { font: inherit; font-weight: 700; border: 0; cursor: pointer; }
 
-  .search { display: flex; gap: 16px; align-items: flex-end; }
-  .search > div { flex: 1; }
-  button { font: inherit; font-weight: 600; padding: 12px 26px; border: 0; background: var(--accent); color: var(--accent-ink); cursor: pointer; }
-  button:hover { filter: brightness(1.08); }
-  button.link { background: none; color: var(--accent); padding: 18px 0 0; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+  .bar label { color: #d5ded8; }
+  .search { display: flex; align-items: flex-end; }
+  .search > div { flex: 1; min-width: 0; }
+  #place { height: 52px; padding: 0 14px; background: #fff; color: #101512; border: 0; }
+  #place::placeholder { color: #59635d; opacity: 1; }
+  #go { height: 52px; padding: 0 26px; background: var(--go); color: #07130b; }
+  #go:hover { background: #5bd08f; }
+  .locrow { display: flex; align-items: center; gap: 12px 28px; margin-top: 12px; }
+  #locate { background: none; color: #fff; padding: 12px 0; min-height: 44px; white-space: nowrap; text-decoration: underline; text-underline-offset: 4px; }
+  .dist { flex: 1; min-width: 0; display: grid; grid-template-columns: auto 1fr; column-gap: 14px; align-items: center; }
+  .dist label { margin: 0; color: #fff; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .dist input { width: 100%; min-width: 0; height: 44px; margin: 0; accent-color: #fff; }
+  @media (max-width: 900px) {
+    .locrow { align-items: flex-end; } .dist { grid-template-columns: minmax(0, 1fr); }
+    .dist input { height: 36px; } #locate { padding: 8px 0; }
+  }
+  #msg { margin: 10px 0 0; font-weight: 600; }
+  #msg:empty { display: none; }
 
-  .locrow { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 20px 28px; margin-top: 8px; }
-  .locrow .link { padding: 0 0 6px; white-space: nowrap; }
-  .locrow .dist { flex: 1 1 170px; min-width: 150px; }
-  .locrow .distance-line label { margin: 0; }
-  .locrow input[type=range] { margin-top: 10px; }
-  .filterbox { margin-top: 36px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-  .filterbox summary { list-style: none; cursor: pointer; padding: 16px 0; font-weight: 700; display: flex; justify-content: space-between; align-items: center; }
+  .layout { display: grid; grid-template-columns: minmax(340px, 440px) 1fr; align-items: start; }
+  .side { padding: 12px 32px 56px; min-width: 0; }
+  @media (max-width: 900px) { .layout { grid-template-columns: minmax(0, 1fr); } .side { padding: 8px 24px 48px; } }
+
+  .filterbox { border-bottom: 1px solid var(--line); }
+  .filterbox summary { list-style: none; cursor: pointer; padding: 16px 0; font-weight: 700; display: flex; align-items: center; }
   .filterbox summary::-webkit-details-marker { display: none; }
-  .filterbox summary::after { content: ''; width: 8px; height: 8px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); margin: -4px 4px 0 0; transition: transform .15s; }
+  .filterbox summary::after { content: ''; width: 8px; height: 8px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); margin: -4px 4px 0 auto; }
   .filterbox[open] summary::after { transform: rotate(-135deg); margin-top: 4px; }
-  .filterbox summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
-  #fCount { color: var(--accent); font-weight: 600; margin-left: 8px; }
-  .filters { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; padding: 8px 0 32px; }
-  .filters .wide { grid-column: 1 / -1; }
-  .distance-line { display: flex; justify-content: space-between; align-items: baseline; }
-  .distance-line b { font: 400 1.5rem/1 var(--display); letter-spacing: .03em; }
+  #fCount { margin-left: 6px; }
+  .filters { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px 28px; padding: 8px 0 32px; }
 
-  .results-head { display: flex; flex-wrap: wrap; gap: 8px 20px; justify-content: space-between; align-items: baseline; margin: 56px 0 0; padding-top: 24px; border-top: 2px solid var(--ink); }
-  #status { margin: 0; font-weight: 600; }
-  .legend { color: var(--muted); font-size: .8rem; white-space: nowrap; }
-  .legend i { display: inline-block; width: 10px; height: 10px; margin: 0 4px 0 10px; vertical-align: -1px; }
+  .results-head { margin: 32px 0 0; }
+  #status { margin: 0; font-weight: 700; }
+  .legend { margin: 6px 0 0; color: var(--muted); font-size: var(--small); }
+  .legend .pin { display: inline-block; width: 12px; height: 12px; margin: 0 7px 0 1px; vertical-align: -1px; }
+  .legend .pin-women { margin-left: 20px; width: 11px; height: 11px; }
 
-  ul#list { list-style: none; margin: 12px 0 0; padding: 0; }
-  li.day { font: 400 1.2rem/1 var(--display); letter-spacing: .06em; padding: 40px 0 10px; color: var(--muted); }
-  li.match { display: grid; grid-template-columns: 72px 1fr; gap: 20px; padding: 22px 0 22px 0; border-bottom: 1px solid var(--line); cursor: pointer; border-left: 3px solid transparent; padding-left: 10px; margin-left: -13px; }
-  li.match:hover, li.match:focus-visible { background: var(--tint); outline: none; border-left-color: var(--accent); }
-  li.match.women:hover, li.match.women:focus-visible { border-left-color: var(--women); }
-  .when { font: 400 1.35rem/1.05 var(--display); letter-spacing: .03em; }
-  .when small { display: block; font: 600 .8rem/1.3 system-ui, sans-serif; letter-spacing: 0; color: var(--muted); }
+  ul#list { list-style: none; margin: 0; padding: 0; }
+  li.day { font: 400 var(--heading)/1 var(--display); letter-spacing: .03em; padding: 44px 0 10px; border-bottom: 2px solid var(--ink); }
+  li.match { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 14px; padding: 18px 0 20px; border-bottom: 1px solid var(--line); cursor: pointer; }
+  li.match:hover { background: var(--tint); }
+  li.match:hover .teams { text-decoration: underline; text-underline-offset: 3px; }
+  .when { font: 400 var(--figure)/1.2 var(--display); letter-spacing: .03em; }
+  .when small { display: block; margin-top: 4px; font: 600 var(--small)/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; letter-spacing: 0; }
   .teams { font-weight: 700; margin-bottom: 4px; }
-  .meta { color: var(--muted); font-size: .88rem; line-height: 1.55; }
-  .meta.links a { color: var(--accent); font-weight: 600; text-decoration: none; margin-right: 14px; }
-  .meta.links a:hover { text-decoration: underline; }
-  .meta .dist { color: var(--ink); font-weight: 600; }
+  .meta { color: var(--muted); font-size: var(--small); line-height: 1.55; }
+  .meta.place { font-size: 1rem; line-height: 1.45; color: var(--ink); }
+  .meta a { display: inline-block; padding: 6px 0; color: var(--ink); text-underline-offset: 3px; }
 
   .mapwrap { position: sticky; top: 0; height: 100vh; min-height: 420px; }
   @media (max-width: 900px) { .mapwrap { position: relative; height: 46vh; min-height: 300px; order: -1; } }
@@ -112,16 +116,27 @@
   .viewbar { display: none; }
   @media (max-width: 900px) {
     .viewbar { display: grid; grid-template-columns: 1fr 1fr; position: sticky; top: 0; z-index: 1000; background: var(--bg); border-bottom: 1px solid var(--line); }
-    .viewbar button { background: none; color: var(--muted); padding: 14px 8px; border-bottom: 3px solid transparent; font-size: .95rem; }
-    .viewbar button[aria-pressed=true] { color: var(--ink); border-bottom-color: var(--accent); }
+    .viewbar button { background: none; color: var(--muted); padding: 14px 8px; border-bottom: 3px solid transparent; }
+    .viewbar button[aria-pressed=true] { color: var(--ink); border-bottom-color: var(--ink); }
   }
 
-  .leaguelinks { padding: 40px 32px 8px; color: var(--muted); font-size: .85rem; line-height: 2; border-top: 1px solid var(--line); }
-  .leaguelinks b { display: block; color: var(--ink); text-transform: uppercase; letter-spacing: .1em; font-size: .72rem; }
-  .leaguelinks a { color: var(--muted); margin-right: 16px; white-space: nowrap; }
-  footer { padding: 32px 32px 48px; color: var(--muted); font-size: .82rem; border-top: 1px solid var(--line); }
+  .leaguelinks { padding: 48px 32px 40px; border-top: 1px solid var(--line); }
+  .leaguelinks h2 { margin: 0 0 16px; font: 400 var(--heading)/1 var(--display); letter-spacing: .03em; }
+  .leaguelinks dl { margin: 0; max-width: 1000px; }
+  .leaguelinks dl > div { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 0 24px; padding: 6px 0; }
+  .leaguelinks dt { font-weight: 700; padding: 5px 0; }
+  .leaguelinks dd { margin: 0; display: flex; flex-wrap: wrap; gap: 0 22px; }
+  .leaguelinks a { color: var(--ink); padding: 5px 0; text-decoration-color: var(--muted); text-underline-offset: 3px; }
+  footer { padding: 24px 32px 40px; color: var(--muted); font-size: var(--small); border-top: 1px solid var(--line); }
+  footer p { margin: 0 0 8px; max-width: 70ch; }
+  footer a { color: inherit; }
+  @media (max-width: 900px) {
+    .leaguelinks { padding: 40px 24px 32px; } footer { padding: 24px 24px 40px; }
+    .leaguelinks dl > div { grid-template-columns: 1fr; padding: 10px 0; }
+    .leaguelinks a { padding: 8px 0; }
+  }
 
-  /* map pieces: square pins and clusters, flat controls and popups */
+  /* map pieces: men's games are green squares, women's are yellow diamonds, so shape works as well as colour */
   .leaflet-container { font: inherit; }
   .leaflet-tile-pane { filter: grayscale(1) contrast(.92) brightness(1.12); }
   @media (prefers-color-scheme: dark) {
@@ -129,26 +144,47 @@
     .leaflet-control-attribution { background: rgba(15,20,17,.75) !important; color: var(--muted); }
     .leaflet-control-attribution a { color: var(--muted); }
   }
-  .pin { width: 16px; height: 16px; border: 2px solid #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.35); }
+  .pin { width: 16px; height: 16px; border: 2px solid #101512; }
   .pin-men { background: var(--accent); }
-  .pin-women { background: var(--women); }
-  .pin-you { background: #101512; width: 18px; height: 18px; box-shadow: 0 0 0 4px rgba(255,255,255,.9), 0 0 0 5px #101512; }
+  .pin-women { background: var(--women); transform: rotate(45deg); }
+  .pin-you { background: #fff; width: 18px; height: 18px; border-width: 5px; }
   .cluster span { display: flex; align-items: center; justify-content: center; width: 34px; height: 34px; background: var(--ink); color: var(--bg);
-                  font: 400 1.15rem/1 var(--display); letter-spacing: .03em; border: 2px solid var(--bg); }
+                  font: 400 var(--figure)/1 var(--display); border: 2px solid var(--bg); }
   .leaflet-bar { border: 1px solid var(--line) !important; box-shadow: none !important; }
-  .leaflet-bar a, .leaflet-bar a:first-child, .leaflet-bar a:last-child { border-radius: 0 !important; background: var(--bg); color: var(--ink); border-bottom-color: var(--line); }
-  .leaflet-popup-content-wrapper, .leaflet-popup-tip { border-radius: 0; box-shadow: 0 2px 10px rgba(0,0,0,.25); background: var(--bg); color: var(--ink); }
-  .leaflet-popup-content { margin: 14px 16px; line-height: 1.4; }
-  .leaflet-popup-content b { font-size: 1.02rem; }
-  .leaflet-popup-content a { color: var(--accent); font-weight: 600; }
-  .leaflet-control-attribution { font-size: .68rem; background: rgba(255,255,255,.75) !important; }
+  .leaflet-touch .leaflet-bar a, .leaflet-bar a, .leaflet-bar a:first-child, .leaflet-bar a:last-child { width: 40px; height: 40px; line-height: 40px; border-radius: 0 !important; background: var(--bg); color: var(--ink); border-bottom-color: var(--line); }
+  .leaflet-popup-content-wrapper, .leaflet-popup-tip { border-radius: 0; box-shadow: none; background: var(--bg); color: var(--ink); }
+  .leaflet-popup-content-wrapper { border: 2px solid var(--ink); }
+  .leaflet-popup-tip { background: var(--ink); }
+  .leaflet-popup-content { margin: 14px 16px; font-size: 1rem; line-height: 1.45; }
+  .leaflet-popup-content small { font-size: var(--small); }
+  .leaflet-container .leaflet-popup-content a { display: inline-block; padding: 4px 0; color: var(--ink); font-weight: 600; }
+  .leaflet-control-attribution { font-size: .75rem; background: rgba(255,255,255,.75) !important; }
 </style>
 </head>
 <body>
-<div class="bar">
-  <h1>Local <span>Kick Off</span></h1>
-  <p>Find football matches near you in England, from the Premier League down to Step 6, men's and women's. Search a postcode to see the next games.</p>
-</div>
+<header class="bar">
+  <div>
+    <h1>Local Kick Off</h1>
+    <p class="intro">The next football matches near you in England, from the Premier League down to Step 6, men's and women's.</p>
+  </div>
+  <div>
+    <div class="search">
+      <div>
+        <label for="place">Postcode or place</label>
+        <input id="place" type="text" placeholder="NG1 5AW or Derby" autocomplete="postal-code">
+      </div>
+      <button id="go" type="button">Search</button>
+    </div>
+    <div class="locrow">
+      <button id="locate" type="button">Use my location</button>
+      <div class="dist">
+        <label for="dist">Within <span id="distVal">25</span> miles</label>
+        <input id="dist" type="range" min="1" max="200" value="25">
+      </div>
+    </div>
+    <p id="msg" role="status"></p>
+  </div>
+</header>
 
 <div class="viewbar" role="group" aria-label="Switch between map and list">
   <button id="vMap" type="button" aria-pressed="true">Map</button>
@@ -159,21 +195,6 @@
 
 <div class="layout">
   <div class="side">
-    <div class="search">
-      <div>
-        <label for="place">Postcode or place</label>
-        <input id="place" type="text" placeholder="e.g. NG1 5AW or Derby" autocomplete="postal-code">
-      </div>
-      <button id="go">Search</button>
-    </div>
-    <div class="locrow">
-      <button id="locate" class="link">Use my location</button>
-      <div class="dist">
-        <div class="distance-line"><label for="dist">Distance</label><b><span id="distVal">25</span> miles</b></div>
-        <input id="dist" type="range" min="1" max="200" value="25">
-      </div>
-    </div>
-
     <details class="filterbox" id="filterbox">
       <summary>Filters <span id="fCount"></span></summary>
       <div class="filters">
@@ -202,7 +223,7 @@
 
     <div class="results-head">
       <p id="status" role="status"></p>
-      <span class="legend"><i style="background:var(--accent)"></i>Men's<i style="background:var(--women)"></i>Women's</span>
+      <p class="legend"><i class="pin pin-men"></i>Men's<i class="pin pin-women"></i>Women's</p>
     </div>
     <ul id="list"></ul>
   </div>
@@ -211,8 +232,8 @@
     <div id="map" role="application" aria-label="Map of matches"></div>
   </div>
 </div>
-<!--LEAGUES--><nav class="leaguelinks"><b>Fixtures by league</b> <a href="leagues/premier-league.html">Premier League</a> <a href="leagues/championship.html">Championship</a> <a href="leagues/league-one.html">League One</a> <a href="leagues/league-two.html">League Two</a> <a href="leagues/national-league.html">National League</a> <a href="leagues/national-league-north.html">National League North</a> <a href="leagues/national-league-south.html">National League South</a> <a href="leagues/northern-premier-league-premier-division.html">Northern Premier League Premier</a> <a href="leagues/isthmian-football-league-premier-division.html">Isthmian League Premier</a> <a href="leagues/southern-football-league-premier-central-division.html">Southern League Premier Central</a> <a href="leagues/southern-football-league-premier-south-division.html">Southern League Premier South</a> <a href="leagues/northern-premier-league-east-division.html">Northern Premier League East</a> <a href="leagues/northern-premier-league-midlands-division.html">Northern Premier League Midlands</a> <a href="leagues/northern-premier-league-west-division.html">Northern Premier League West</a> <a href="leagues/isthmian-football-league-north-division.html">Isthmian League North</a> <a href="leagues/isthmian-football-league-south-central-division.html">Isthmian League South Central</a> <a href="leagues/isthmian-football-league-south-east-division.html">Isthmian League South East</a> <a href="leagues/southern-football-league-division-one-central.html">Southern League Division One Central</a> <a href="leagues/southern-football-league-division-one-south.html">Southern League Division One South</a> <a href="leagues/combined-counties-league-premier-division-north.html">Combined Counties Premier North</a> <a href="leagues/combined-counties-league-premier-division-south.html">Combined Counties Premier South</a> <a href="leagues/eastern-counties-league-premier-division.html">Eastern Counties Premier</a> <a href="leagues/essex-senior-league.html">Essex Senior League</a> <a href="leagues/hellenic-league-premier-division.html">Hellenic League Premier</a> <a href="leagues/northern-league-division-one.html">Northern League Division One</a> <a href="leagues/northern-counties-east-league-premier-division.html">Northern Counties East Premier</a> <a href="leagues/southern-counties-east-league-premier-division.html">Southern Counties East Premier</a> <a href="leagues/spartan-south-midlands-league-premier-division.html">Spartan South Midlands Premier</a> <a href="leagues/united-counties-league-premier-division-north.html">United Counties Premier North</a> <a href="leagues/united-counties-league-premier-division-south.html">United Counties Premier South</a> <a href="leagues/combined-counties-league-division-one.html">Combined Counties Division One</a> <a href="leagues/hellenic-league-division-one.html">Hellenic League Division One</a> <a href="leagues/northern-league-division-two.html">Northern League Division Two</a> <a href="leagues/northern-counties-east-league-division-one.html">Northern Counties East Division One</a> <a href="leagues/southern-counties-east-league-first-division.html">Southern Counties East First Division</a> <a href="leagues/united-counties-league-division-one.html">United Counties Division One</a> <a href="leagues/womens-super-league.html">Women&#x27;s Super League</a> <a href="leagues/womens-super-league-two.html">Women&#x27;s Super League 2</a> <a href="leagues/womens-national-league-north.html">Women&#x27;s National League North</a> <a href="leagues/womens-national-league-south.html">Women&#x27;s National League South</a> <a href="leagues/fa-cup.html">FA Cup</a> <a href="leagues/efl-cup.html">EFL Cup</a> <a href="leagues/efl-trophy.html">EFL Trophy</a> <a href="leagues/fa-trophy.html">FA Trophy</a> <a href="leagues/fa-vase.html">FA Vase</a> <a href="leagues/womens-fa-cup.html">Women&#x27;s FA Cup</a> <a href="leagues/womens-league-cup.html">Women&#x27;s League Cup</a> <a href="privacy.html">Privacy policy</a></nav><!--/LEAGUES-->
-<footer id="updated"></footer>
+<!--LEAGUES--><nav class="leaguelinks"><h2>Fixtures by league</h2><dl><div><dt>Premier League and EFL</dt><dd><a href="leagues/premier-league.html">Premier League</a> <a href="leagues/championship.html">Championship</a> <a href="leagues/league-one.html">League One</a> <a href="leagues/league-two.html">League Two</a></dd></div><div><dt>Step 1</dt><dd><a href="leagues/national-league.html">National League</a></dd></div><div><dt>Step 2</dt><dd><a href="leagues/national-league-north.html">National League North</a> <a href="leagues/national-league-south.html">National League South</a></dd></div><div><dt>Step 3</dt><dd><a href="leagues/northern-premier-league-premier-division.html">Northern Premier League Premier</a> <a href="leagues/isthmian-football-league-premier-division.html">Isthmian League Premier</a> <a href="leagues/southern-football-league-premier-central-division.html">Southern League Premier Central</a> <a href="leagues/southern-football-league-premier-south-division.html">Southern League Premier South</a></dd></div><div><dt>Step 4</dt><dd><a href="leagues/northern-premier-league-east-division.html">Northern Premier League East</a> <a href="leagues/northern-premier-league-midlands-division.html">Northern Premier League Midlands</a> <a href="leagues/northern-premier-league-west-division.html">Northern Premier League West</a> <a href="leagues/isthmian-football-league-north-division.html">Isthmian League North</a> <a href="leagues/isthmian-football-league-south-central-division.html">Isthmian League South Central</a> <a href="leagues/isthmian-football-league-south-east-division.html">Isthmian League South East</a> <a href="leagues/southern-football-league-division-one-central.html">Southern League Division One Central</a> <a href="leagues/southern-football-league-division-one-south.html">Southern League Division One South</a></dd></div><div><dt>Step 5</dt><dd><a href="leagues/combined-counties-league-premier-division-north.html">Combined Counties Premier North</a> <a href="leagues/combined-counties-league-premier-division-south.html">Combined Counties Premier South</a> <a href="leagues/eastern-counties-league-premier-division.html">Eastern Counties Premier</a> <a href="leagues/essex-senior-league.html">Essex Senior League</a> <a href="leagues/hellenic-league-premier-division.html">Hellenic League Premier</a> <a href="leagues/northern-league-division-one.html">Northern League Division One</a> <a href="leagues/northern-counties-east-league-premier-division.html">Northern Counties East Premier</a> <a href="leagues/southern-counties-east-league-premier-division.html">Southern Counties East Premier</a> <a href="leagues/spartan-south-midlands-league-premier-division.html">Spartan South Midlands Premier</a> <a href="leagues/united-counties-league-premier-division-north.html">United Counties Premier North</a> <a href="leagues/united-counties-league-premier-division-south.html">United Counties Premier South</a></dd></div><div><dt>Step 6</dt><dd><a href="leagues/combined-counties-league-division-one.html">Combined Counties Division One</a> <a href="leagues/hellenic-league-division-one.html">Hellenic League Division One</a> <a href="leagues/northern-league-division-two.html">Northern League Division Two</a> <a href="leagues/northern-counties-east-league-division-one.html">Northern Counties East Division One</a> <a href="leagues/southern-counties-east-league-first-division.html">Southern Counties East First Division</a> <a href="leagues/united-counties-league-division-one.html">United Counties Division One</a></dd></div><div><dt>Women&#x27;s leagues</dt><dd><a href="leagues/womens-super-league.html">Women&#x27;s Super League</a> <a href="leagues/womens-super-league-two.html">Women&#x27;s Super League 2</a> <a href="leagues/womens-national-league-north.html">Women&#x27;s National League North</a> <a href="leagues/womens-national-league-south.html">Women&#x27;s National League South</a></dd></div><div><dt>Cups</dt><dd><a href="leagues/fa-cup.html">FA Cup</a> <a href="leagues/efl-cup.html">EFL Cup</a> <a href="leagues/efl-trophy.html">EFL Trophy</a> <a href="leagues/fa-trophy.html">FA Trophy</a> <a href="leagues/fa-vase.html">FA Vase</a> <a href="leagues/womens-fa-cup.html">Women&#x27;s FA Cup</a> <a href="leagues/womens-league-cup.html">Women&#x27;s League Cup</a></dd></div></dl></nav><!--/LEAGUES-->
+<footer><p id="updated"></p><a href="privacy.html">Privacy policy</a></footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/MarkerCluster.css">
@@ -241,6 +262,11 @@
   group.addTo(map);
   var originMarker = null;
 
+  // Smooth scrolling only for people who have not asked their device to cut down on motion.
+  var glide = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+  // The search sits at the top of the page, so its messages show there and not down beside the results.
+  function say(t) { $('msg').textContent = t || ''; }
+
   function miles(a, b) {
     var R = 3958.8, rad = Math.PI / 180;
     var dLat = (b.lat - a.lat) * rad, dLon = (b.lon - a.lon) * rad;
@@ -256,7 +282,7 @@
     h = h % 12 || 12;
     return m === '00' ? h + suffix : h + '.' + m + suffix;
   }
-  function addr(m) { return [m.ground, m.town, m.postcode].filter(Boolean).join(', '); }
+  function addr(m) { return [m.ground, m.town, (m.postcode || '').replace(' ', '\u00a0')].filter(Boolean).join(', '); }
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
@@ -357,16 +383,16 @@
       var li = document.createElement('li');
       li.className = 'match' + (m.gender === 'women' ? ' women' : '');
       li.tabIndex = 0;
-      li.innerHTML = '<div class="when">' + esc(fmtShort(m.date).toUpperCase()) + '<small>' + esc(ko) + '</small></div>' +
+      li.innerHTML = '<div class="when">' + esc(ko) + (m.dist != null ? '<small>' + m.dist.toFixed(1) + ' mi</small>' : '') + '</div>' +
         '<div><div class="teams">' + esc(m.home) + ' v ' + esc(m.away) + '</div>' +
-        '<div class="meta">' + esc(addr(m)) + '</div>' +
-        '<div class="meta">' + (m.dist != null ? '<span class="dist">' + m.dist.toFixed(1) + ' mi</span> · ' : '') + esc(levelLabel(m)) + '</div>' +
+        '<div class="meta place">' + esc(addr(m)) + '</div>' +
+        '<div class="meta">' + esc(levelLabel(m)) + '</div>' +
         (siteLinks(m) ? '<div class="meta links">' + siteLinks(m) + '</div>' : '') + '</div>';
       var open = function () {
         map.setView([m.lat, m.lon], Math.max(map.getZoom(), 13));
         if (group.zoomToShowLayer) group.zoomToShowLayer(marker, function () { marker.openPopup(); });
         else marker.openPopup();
-        if (window.matchMedia('(max-width: 900px)').matches) $('map').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        if (window.matchMedia('(max-width: 900px)').matches) $('map').scrollIntoView({ behavior: glide, block: 'center' });
       };
       li.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('a')) return; open(); });
       li.addEventListener('keydown', function (e) { if (e.key === 'Enter') open(); });
@@ -376,8 +402,10 @@
     $('vCount').textContent = rows.length ? '(' + rows.length + ')' : '';
     var where = origin ? ' within ' + maxD + ' miles of ' + originLabel : '';
     $('status').textContent = rows.length
-      ? rows.length + ' match' + (rows.length === 1 ? '' : 'es') + where + (rows.length > 200 ? ' (showing 200)' : '')
+      ? (rows.length > 200 ? 'First 200 of ' : '') + rows.length + ' match' + (rows.length === 1 ? '' : 'es') + where
       : (DATA.matches.length ? 'No matches with those filters. Try a wider distance or date range.' : 'No fixtures loaded yet.');
+
+    say(origin && !rows.length ? 'No matches' + where + '. Try a wider distance or change the filters.' : '');
 
     if (fit !== false) {
       if (origin) bounds.push([origin.lat, origin.lon]);
@@ -397,8 +425,9 @@
 
   function search() {
     var q = $('place').value.trim();
-    if (!q) return;
-    $('status').textContent = 'Searching…';
+    if (!q) { say('Enter a postcode or place first.'); return; }
+    $('place').blur();
+    say('Searching…');
     var pc = q.replace(/\s+/g, '').toUpperCase();
     var isPostcode = /^[A-Z]{1,2}\d[A-Z\d]?\d[A-Z]{2}$/.test(pc);
     var url = isPostcode
@@ -406,18 +435,18 @@
       : 'https://api.postcodes.io/places?q=' + encodeURIComponent(q) + '&limit=1';
     fetch(url).then(function (r) { return r.json(); }).then(function (j) {
       var res = isPostcode ? j.result : (j.result && j.result[0]);
-      if (!res || res.latitude == null) { $('status').textContent = 'Could not find that place. Try a full postcode.'; return; }
+      if (!res || res.latitude == null) { say('Could not find that place. Try a full postcode.'); return; }
       setOrigin(res.latitude, res.longitude, isPostcode ? q.toUpperCase() : (res.name_1 || q));
-    }).catch(function () { $('status').textContent = 'Search is unavailable right now. Please try again.'; });
+    }).catch(function () { say('Search is unavailable right now. Please try again.'); });
   }
 
   $('go').addEventListener('click', search);
   $('place').addEventListener('keydown', function (e) { if (e.key === 'Enter') search(); });
   $('locate').addEventListener('click', function () {
-    if (!navigator.geolocation) { $('status').textContent = 'Location is not available in this browser.'; return; }
+    if (!navigator.geolocation) { say('Location is not available in this browser.'); return; }
     navigator.geolocation.getCurrentPosition(
       function (p) { setOrigin(p.coords.latitude, p.coords.longitude, 'your location'); },
-      function () { $('status').textContent = 'Location permission was declined. Enter a postcode instead.'; });
+      function () { say('Location permission was declined. Enter a postcode instead.'); });
   });
   $('dist').addEventListener('input', function () { $('distVal').textContent = this.value; render(true); });
   ['level', 'gender', 'from', 'to'].forEach(function (id) { $(id).addEventListener('change', function () { render(true); }); });
@@ -442,10 +471,10 @@
   (function () {
     var vMap = $('vMap'), vList = $('vList');
     function bar() { return document.querySelector('.viewbar').offsetHeight; }
-    vMap.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+    vMap.addEventListener('click', function () { window.scrollTo({ top: $('map').getBoundingClientRect().top + window.pageYOffset - bar(), behavior: glide }); });
     vList.addEventListener('click', function () {
       var y = $('list').getBoundingClientRect().top + window.pageYOffset - bar() - 90;
-      window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+      window.scrollTo({ top: Math.max(0, y), behavior: glide });
     });
     function spy() {
       var inList = $('map').getBoundingClientRect().bottom < bar() + 40;

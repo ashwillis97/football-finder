@@ -28,15 +28,27 @@ def fmt_date(d):
     return datetime.strptime(d, "%Y-%m-%d").strftime("%A %-d %B %Y")
 
 
-CSS = """:root{--bg:#fff;--tint:#f3f5f2;--ink:#101512;--muted:#626c66;--line:#dfe3df;--accent:#0a7a3d}
-@media(prefers-color-scheme:dark){:root{--bg:#0f1411;--tint:#18201b;--ink:#f0f3f0;--muted:#98a39b;--line:#2a342d;--accent:#3fc07a}}
+def fmt_ko(t):
+    """15:00 -> 3pm, 19:45 -> 7.45pm, the same style as the map page."""
+    if not t:
+        return "KO TBC"
+    h, m = t.split(":")[:2]
+    return f"{int(h) % 12 or 12}{'' if m == '00' else '.' + m}{'pm' if int(h) >= 12 else 'am'}"
+
+
+CSS = """:root{--bg:#fff;--ink:#101512;--muted:#59635d;--line:#dfe3df;--accent:#0a7a3d;--accent-ink:#fff;--display:"Bebas Neue","Arial Narrow",Impact,sans-serif}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1411;--ink:#f0f3f0;--muted:#a3ada6;--line:#2a342d;--accent:#3fc07a;--accent-ink:#07130b}}
 *{box-sizing:border-box;border-radius:0}body{margin:0;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
-.bar{background:#0d1a12;color:#fff;padding:26px 32px 22px;border-bottom:6px solid #3fc07a}.bar a{color:#fff;text-decoration:none;font:400 2.2rem/1 "Bebas Neue",Impact,sans-serif;letter-spacing:.05em}.bar a span{color:#3fc07a}
-main{max-width:820px;margin:0 auto;padding:48px 24px 72px}h1{font:400 2.6rem/1.05 "Bebas Neue",Impact,sans-serif;letter-spacing:.04em;margin:0 0 12px}
-h2{font:400 1.3rem/1 "Bebas Neue",Impact,sans-serif;letter-spacing:.06em;color:var(--muted);margin:44px 0 6px}p.lead{color:var(--muted);margin:0 0 28px}
-a{color:var(--accent);font-weight:600}.cta{display:inline-block;background:var(--accent);color:var(--bg);padding:12px 24px;text-decoration:none;margin:8px 0 8px}
-ul{list-style:none;margin:0;padding:0}li.m{padding:18px 0;border-bottom:1px solid var(--line)}.t{font-weight:700}.s{color:var(--muted);font-size:.92rem}
-.cols{columns:2 260px;column-gap:40px}.cols li{padding:5px 0;break-inside:avoid}footer{padding:28px 24px 48px;color:var(--muted);font-size:.85rem;border-top:1px solid var(--line);text-align:center}"""
+.bar{background:#0d1a12;padding:22px 24px 18px}.bar a{color:#fff;text-decoration:none;font:400 2.2rem/1 var(--display);letter-spacing:.04em}
+main,footer{max-width:820px;padding-left:24px;padding-right:24px}main{padding-top:40px;padding-bottom:64px}
+h1{font:400 2.8rem/1 var(--display);letter-spacing:.03em;margin:0 0 12px}h2{font:400 1.625rem/1 var(--display);letter-spacing:.03em;margin:44px 0 0;padding-bottom:10px}
+p{max-width:68ch}h2+p{margin-top:0}p.lead{color:var(--muted);margin:0 0 24px}a{color:var(--ink);text-underline-offset:3px}
+.cta{display:inline-block;background:var(--accent);color:var(--accent-ink);font-weight:700;padding:14px 24px;text-decoration:none}
+ul{list-style:none;margin:0;padding:0}ul.day{border-top:2px solid var(--ink)}
+li.m{display:grid;grid-template-columns:72px minmax(0,1fr);gap:14px;padding:16px 0 18px;border-bottom:1px solid var(--line)}
+.ko{font:400 1.25rem/1.2 var(--display);letter-spacing:.03em}.t{font-weight:700}.s a{display:inline-block;padding:6px 0;font-size:.875rem;color:var(--muted)}
+.cols{columns:2 260px;column-gap:40px}.cols li{break-inside:avoid}.cols a{display:inline-block;padding:7px 0}
+a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}footer{padding-top:24px;padding-bottom:40px;color:var(--muted);font-size:.875rem}footer a{color:inherit}"""
 ADS = '''<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6057981338040118"
      crossorigin="anonymous"></script>'''
 CF = '''<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "18cfdcfc359e45f99a6db6b899d9d852"}'></script><!-- End Cloudflare Web Analytics -->'''
@@ -51,11 +63,20 @@ def page(title, desc, path, body, ld=None):
 <title>{e(title)}</title><meta name="description" content="{e(desc)}"><link rel="canonical" href="{url}">
 <meta property="og:type" content="website"><meta property="og:site_name" content="{NAME}"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{url}"><meta property="og:locale" content="en_GB">
 <meta name="theme-color" content="#0d1a12">{FONT}{ADS}{CF}<style>{CSS}</style>{ldj}</head><body>
-<div class="bar"><a href="{SITE}">Local <span>Kick Off</span></a></div>
+<div class="bar"><a href="{SITE}">Local Kick Off</a></div>
 <main>{body}</main>
 <footer><a href="{SITE}leagues/">All leagues</a> · <a href="{SITE}privacy.html">Privacy</a> · Dates and kick-off times can change, so check with the club before travelling.</footer>
 </body></html>
 """
+
+
+def section(lg):
+    """Heading a league sits under in the league lists."""
+    if lg.get("cup"):
+        return "Cups"
+    if lg["gender"] == "women":
+        return "Women's leagues"
+    return lg["level"] if lg["level"].startswith("Step") else "Premier League and EFL"
 
 
 urls, groups = [""], {}
@@ -64,18 +85,18 @@ for lg in leagues:
           and (nxt[(m["gender"], m["home"])] == id(m) or nxt[(m["gender"], m["away"])] == id(m))]
     ms.sort(key=lambda m: (m["date"], m["time"] or "99:99", m["home"]))
     pretty = lg["name"] + (" (women's)" if lg["gender"] == "women" and "women" not in lg["name"].lower() else "")
-    groups.setdefault(lg["level"], []).append((lg, pretty, len(ms)))
+    groups.setdefault(section(lg), []).append((lg, pretty, len(ms)))
     parts, last = [], None
     for m in ms:
         if m["date"] != last:
             if last is not None:
                 parts.append("</ul>")
-            parts.append(f"<h2>{fmt_date(m['date'])}</h2><ul>")
+            parts.append(f"<h2>{fmt_date(m['date'])}</h2><ul class=\"day\">")
             last = m["date"]
-        site = f' · <a href="{e(m["home_site"])}" rel="noopener">{e(m["home"])} website</a>' if m.get("home_site", "").startswith("http") else ""
-        where = ", ".join(x for x in (m.get("ground"), m.get("town"), m.get("postcode")) if x)
-        parts.append(f'<li class="m"><div class="t">{e(m["home"])} v {e(m["away"])}</div>'
-                     f'<div class="s">Kick-off {e(m["time"] or "TBC")}{(" · " + e(where)) if where else ""}{site}</div></li>')
+        site = f'<div class="s"><a href="{e(m["home_site"])}" rel="noopener">{e(m["home"])} website</a></div>' if m.get("home_site", "").startswith("http") else ""
+        where = ", ".join(x for x in (m.get("ground"), m.get("town"), (m.get("postcode") or "").replace(" ", "\u00a0")) if x)
+        parts.append(f'<li class="m"><div class="ko">{fmt_ko(m["time"])}</div><div><div class="t">{e(m["home"])} v {e(m["away"])}</div>'
+                     f'{f"<div>{e(where)}</div>" if where else ""}{site}</div></li>')
     if ms:
         parts.append("</ul>")
     listing = "".join(parts) or "<p>No upcoming fixtures are listed right now. Check back soon.</p>"
@@ -134,10 +155,11 @@ urls.append("privacy.html")
     "".join(f"  <url><loc>{SITE}{u}</loc><lastmod>{today}</lastmod><changefreq>daily</changefreq></url>\n" for u in urls) + "</urlset>\n")
 
 # footer links on the home page (crawlable)
-links = "".join(f'<a href="leagues/{lg["id"]}.html">{e(p)}</a> ' for items in groups.values() for lg, p, n in items) + '<a href="privacy.html">Privacy policy</a>'
+links = "".join(f"<div><dt>{e(level)}</dt><dd>" + " ".join(f'<a href="leagues/{lg["id"]}.html">{e(p)}</a>' for lg, p, n in items) + "</dd></div>"
+                for level, items in groups.items())
 ix = DOCS / "index.html"
 s = ix.read_text(encoding="utf-8")
-block = f'<!--LEAGUES--><nav class="leaguelinks"><b>Fixtures by league</b> {links}</nav><!--/LEAGUES-->'
+block = f'<!--LEAGUES--><nav class="leaguelinks"><h2>Fixtures by league</h2><dl>{links}</dl></nav><!--/LEAGUES-->'
 s = re.sub(r"<!--LEAGUES-->.*?<!--/LEAGUES-->", lambda _: block, s, flags=re.S)
 ix.write_text(s, encoding="utf-8")
 print(f"{len(urls)} pages written")
