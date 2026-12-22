@@ -1,6 +1,6 @@
 {
  "premier-league": {
-  "fixtures": 221,
+  "fixtures": 220,
   "months": {
    "january": 49,
    "february": 41,
@@ -26,9 +26,9 @@
   "unlocated": []
  },
  "league-one": {
-  "fixtures": 312,
+  "fixtures": 311,
   "months": {
-   "january": 68,
+   "january": 67,
    "february": 61,
    "march": 62,
    "april": 72,
@@ -64,10 +64,10 @@
   "unlocated": []
  },
  "national-league-north": {
-  "fixtures": 292,
+  "fixtures": 288,
   "months": {
-   "january": 76,
-   "february": 72,
+   "january": 70,
+   "february": 74,
    "march": 72,
    "april": 48
   },
@@ -76,9 +76,9 @@
   "unlocated": []
  },
  "national-league-south": {
-  "fixtures": 297,
+  "fixtures": 291,
   "months": {
-   "january": 77,
+   "january": 71,
    "february": 75,
    "march": 73,
    "april": 48
@@ -100,9 +100,9 @@
   "unlocated": []
  },
  "isthmian-football-league-premier-division": {
-  "fixtures": 220,
+  "fixtures": 218,
   "months": {
-   "january": 64,
+   "january": 62,
    "february": 57,
    "march": 55,
    "april": 33
@@ -112,7 +112,7 @@
   "unlocated": []
  },
  "southern-football-league-premier-central-division": {
-  "fixtures": 209,
+  "fixtures": 208,
   "months": {
    "january": 63,
    "february": 46,
@@ -172,9 +172,9 @@
   "unlocated": []
  },
  "isthmian-football-league-north-division": {
-  "fixtures": 215,
+  "fixtures": 213,
   "months": {
-   "january": 59,
+   "january": 58,
    "february": 55,
    "march": 55,
    "april": 33
@@ -378,12 +378,12 @@
   "unlocated": []
  },
  "northern-league-division-two": {
-  "fixtures": 146,
+  "fixtures": 148,
   "months": {
    "january": 44,
    "february": 33,
-   "march": 29,
-   "april": 30
+   "march": 32,
+   "april": 29
   },
   "clubs": 20,
   "missing_grounds": 0,
@@ -439,7 +439,7 @@
   "unlocated": []
  },
  "womens-super-league-two": {
-  "fixtures": 79,
+  "fixtures": 78,
   "months": {
    "january": 24,
    "february": 12,
@@ -452,9 +452,9 @@
   "unlocated": []
  },
  "womens-national-league-north": {
-  "fixtures": 54,
+  "fixtures": 55,
   "months": {
-   "january": 12,
+   "january": 13,
    "february": 18,
    "march": 12,
    "april": 12
