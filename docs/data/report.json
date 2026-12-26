@@ -136,15 +136,15 @@
   "unlocated": []
  },
  "northern-premier-league-east-division": {
-  "fixtures": 185,
+  "fixtures": 186,
   "months": {
    "january": 55,
    "february": 40,
    "march": 50,
    "april": 30
   },
-  "clubs": 21,
-  "missing_grounds": 0,
+  "clubs": 22,
+  "missing_grounds": 1,
   "unlocated": []
  },
  "northern-premier-league-midlands-division": {
@@ -208,7 +208,7 @@
   "unlocated": []
  },
  "southern-football-league-division-one-central": {
-  "fixtures": 202,
+  "fixtures": 201,
   "months": {
    "january": 58,
    "february": 45,
@@ -256,7 +256,7 @@
   "unlocated": []
  },
  "eastern-counties-league-premier-division": {
-  "fixtures": 163,
+  "fixtures": 159,
   "months": {
    "january": 49,
    "february": 41,
@@ -292,7 +292,7 @@
   "unlocated": []
  },
  "northern-league-division-one": {
-  "fixtures": 153,
+  "fixtures": 152,
   "months": {
    "january": 46,
    "february": 34,
@@ -340,10 +340,10 @@
   "unlocated": []
  },
  "united-counties-league-premier-division-north": {
-  "fixtures": 138,
+  "fixtures": 137,
   "months": {
    "january": 43,
-   "february": 32,
+   "february": 31,
    "march": 37,
    "april": 17
   },
@@ -378,7 +378,7 @@
   "unlocated": []
  },
  "northern-league-division-two": {
-  "fixtures": 148,
+  "fixtures": 146,
   "months": {
    "january": 45,
    "february": 33,
@@ -500,10 +500,10 @@
   "unlocated": []
  },
  "fa-vase": {
-  "fixtures": 11,
+  "fixtures": 12,
   "months": {},
-  "clubs": 22,
-  "missing_grounds": 1,
+  "clubs": 24,
+  "missing_grounds": 2,
   "unlocated": []
  },
  "womens-fa-cup": {
