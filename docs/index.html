@@ -98,6 +98,8 @@
   .legend .pin-women { margin-left: 20px; width: 11px; height: 11px; }
 
   ul#list { list-style: none; margin: 0; padding: 0; }
+  #more { display: block; width: 100%; margin: 28px 0 0; padding: 16px 24px; background: var(--accent); color: var(--accent-ink); }
+  #more[hidden] { display: none; }
   li.day { font: 400 var(--heading)/1 var(--display); letter-spacing: .03em; padding: 44px 0 10px; border-bottom: 2px solid var(--ink); }
   li.match { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 14px; padding: 18px 0 20px; border-bottom: 1px solid var(--line); cursor: pointer; }
   li.match:hover { background: var(--tint); }
@@ -165,7 +167,7 @@
 <header class="bar">
   <div>
     <h1>Local Kick Off</h1>
-    <p class="intro">The next football matches near you in England, from the Premier League down to Step 6, men's and women's.</p>
+    <p class="intro">Football matches near you in England, from the Premier League down to Step 6, men's and women's.</p>
   </div>
   <div>
     <div class="search">
@@ -226,6 +228,7 @@
       <p class="legend"><i class="pin pin-men"></i>Men's<i class="pin pin-women"></i>Women's</p>
     </div>
     <ul id="list"></ul>
+    <button id="more" type="button" hidden>Show more matches</button>
   </div>
 
   <div class="mapwrap">
@@ -289,26 +292,14 @@
     });
   }
 
-  // Each team shows only its next match, across league and cup. A match is shown only when it is the next one for BOTH
-  // clubs, so no club ever appears twice. Postponed games are skipped.
-  function nextMatchIds() {
+  // Today's date where the visitor is. Matches before it have been played and never show.
+  function todayIso() {
     var d = new Date();
-    var today = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
-    var next = {}, upcoming = DATA.matches.filter(function (m) {
-      return m.status !== 'postponed' && m.date >= today;
-    }).sort(function (a, b) {
-      return (a.date + (a.time || '')).localeCompare(b.date + (b.time || ''));
-    });
-    var id = function (m) { return m.date + '|' + m.home + '|' + m.away; };
-    upcoming.forEach(function (m) {
-      [m.gender + '|' + m.home, m.gender + '|' + m.away].forEach(function (t) { if (!next[t]) next[t] = id(m); });
-    });
-    var ids = {};
-    upcoming.forEach(function (m) {
-      if (next[m.gender + '|' + m.home] === id(m) && next[m.gender + '|' + m.away] === id(m)) ids[id(m)] = true;
-    });
-    return ids;
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
   }
+
+  // Every upcoming match counts, so the list and map fill in steps of PAGE to stay quick on phones.
+  var PAGE = 200, limit = PAGE;
 
   // Soonest date first, then nearest (once we know where the visitor is), then kick-off time.
   function sortRows(rows) {
@@ -331,15 +322,16 @@
     return L.divIcon({ className: '', html: '<div class="pin ' + (m.gender === 'women' ? 'pin-women' : 'pin-men') + '"></div>', iconSize: [16, 16], iconAnchor: [8, 8], popupAnchor: [0, -10] });
   }
 
-  function render(fit) {
+  function render(fit, keepLimit) {
     group.clearLayers();
     var maxD = +$('dist').value, level = $('level').value, gender = $('gender').value;
     var from = $('from').value, to = $('to').value;
-    var nextIds = nextMatchIds();
+    var today = todayIso();
+    if (!keepLimit) limit = PAGE;
 
     var rows = DATA.matches.filter(function (m) {
       if (m.status === 'postponed') return false;
-      if (!nextIds[m.date + '|' + m.home + '|' + m.away]) return false;
+      if (m.date < today) return false;
       if (level && m.level !== level) return false;
       if (gender && m.gender !== gender) return false;
       if (from && m.date < from) return false;
@@ -364,7 +356,7 @@
       return out.length ? out.join(cls === 'popup' ? '<br>' : '') : '';
     }
     var bounds = [], lastDay = null;
-    rows.slice(0, 200).forEach(function (m) {
+    rows.slice(0, limit).forEach(function (m) {
       var ko = fmtKO(m.time);
       var dirs = 'https://www.google.com/maps/dir/?api=1&destination=' + m.lat + ',' + m.lon;
       var popup = '<b>' + esc(m.home) + ' v ' + esc(m.away) + '</b><br>' + esc(fmtShort(m.date)) + ', ' + esc(ko) +
@@ -399,10 +391,11 @@
       list.appendChild(li);
     });
 
+    $('more').hidden = rows.length <= limit;
     $('vCount').textContent = rows.length ? '(' + rows.length + ')' : '';
     var where = origin ? ' within ' + maxD + ' miles of ' + originLabel : '';
     $('status').textContent = rows.length
-      ? (rows.length > 200 ? 'First 200 of ' : '') + rows.length + ' match' + (rows.length === 1 ? '' : 'es') + where
+      ? (rows.length > limit ? 'First ' + limit + ' of ' : '') + rows.length + ' match' + (rows.length === 1 ? '' : 'es') + where
       : (DATA.matches.length ? 'No matches with those filters. Try a wider distance or date range.' : 'No fixtures loaded yet.');
 
     say(origin && !rows.length ? 'No matches' + where + '. Try a wider distance or change the filters.' : '');
@@ -440,6 +433,13 @@
     }).catch(function () { say('Search is unavailable right now. Please try again.'); });
   }
 
+  $('more').addEventListener('click', function () {
+    var shown = $('list').querySelectorAll('li.match').length;
+    limit += PAGE;
+    render(false, true);
+    var first = $('list').querySelectorAll('li.match')[shown];
+    if (first) first.focus({ preventScroll: true });
+  });
   $('go').addEventListener('click', search);
   $('place').addEventListener('keydown', function (e) { if (e.key === 'Enter') search(); });
   $('locate').addEventListener('click', function () {

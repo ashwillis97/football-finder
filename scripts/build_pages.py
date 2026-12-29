@@ -16,13 +16,6 @@ data = json.loads((DOCS / "data" / "fixtures.json").read_text())
 today = date.today().isoformat()
 matches = [m for m in data["matches"] if m["status"] != "postponed" and m["date"] >= today]
 
-# each club's next match; a match is listed if it is next for at least one of its clubs
-nxt = {}
-for m in sorted(matches, key=lambda m: (m["date"], m["time"] or "99:99")):
-    for club in (m["home"], m["away"]):
-        nxt.setdefault((m["gender"], club), id(m))  # across league and cup
-by_id = {id(m): m for m in matches}
-
 
 def fmt_date(d):
     return datetime.strptime(d, "%Y-%m-%d").strftime("%A %-d %B %Y")
@@ -81,8 +74,7 @@ def section(lg):
 
 urls, groups = [""], {}
 for lg in leagues:
-    ms = [m for m in by_id.values() if m["league"] == lg["name"] and m["gender"] == lg["gender"]
-          and (nxt[(m["gender"], m["home"])] == id(m) or nxt[(m["gender"], m["away"])] == id(m))]
+    ms = [m for m in matches if m["league"] == lg["name"] and m["gender"] == lg["gender"]]
     ms.sort(key=lambda m: (m["date"], m["time"] or "99:99", m["home"]))
     pretty = lg["name"] + (" (women's)" if lg["gender"] == "women" and "women" not in lg["name"].lower() else "")
     groups.setdefault(section(lg), []).append((lg, pretty, len(ms)))
@@ -100,7 +92,7 @@ for lg in leagues:
     if ms:
         parts.append("</ul>")
     listing = "".join(parts) or "<p>No upcoming fixtures are listed right now. Check back soon.</p>"
-    body = (f"<h1>{e(pretty)} fixtures</h1><p class=\"lead\">The next {'cup ties' if lg.get('cup') else 'match for each club'} in the {e(pretty)}, "
+    body = (f"<h1>{e(pretty)} fixtures</h1><p class=\"lead\">All upcoming {'ties' if lg.get('cup') else 'matches'} in the {e(pretty)}, "
             f"with kick-off times and ground addresses. Updated daily.</p>"
             f'<a class="cta" href="{SITE}">See these on the map</a>{listing}'
             f'<p><a href="{SITE}leagues/">Other leagues</a></p>')
@@ -114,12 +106,12 @@ for lg in leagues:
               for i, m in enumerate(ms[:25])]}
     out = DOCS / "leagues" / f"{lg['id']}.html"
     out.parent.mkdir(exist_ok=True)
-    out.write_text(page(f"{pretty} fixtures – next matches, kick-off times | {NAME}",
-                        f"Next {pretty} fixtures with kick-off times, dates and ground addresses. Find your nearest match on the map.",
+    out.write_text(page(f"{pretty} fixtures – dates, kick-off times | {NAME}",
+                        f"All upcoming {pretty} fixtures with kick-off times, dates and ground addresses. Find your nearest match on the map.",
                         f"leagues/{lg['id']}.html", body, ld), encoding="utf-8")
     urls.append(f"leagues/{lg['id']}.html")
 
-idx = "<h1>Football fixtures by league</h1><p class=\"lead\">Pick a league to see the next match for every club, from the Premier League to Step 6 and the women's game.</p>"
+idx = "<h1>Football fixtures by league</h1><p class=\"lead\">Pick a league to see every upcoming match, from the Premier League to Step 6 and the women's game.</p>"
 for level, items in groups.items():
     idx += f"<h2>{e(level)}</h2><ul class=\"cols\">" + "".join(
         f'<li><a href="{SITE}leagues/{lg["id"]}.html">{e(p)}</a></li>' for lg, p, n in items) + "</ul>"
