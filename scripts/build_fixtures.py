@@ -25,6 +25,7 @@ CACHE = ROOT / "data" / "postcode_cache.json"
 PLACE_CACHE = ROOT / "data" / "place_cache.json"
 DEBUG = ROOT / "data" / "debug"
 MISSING = ROOT / "data" / "missing_grounds.csv"
+MOVED = ROOT / "data" / "moved_fixtures.json"
 CLUBINFO = ROOT / "data" / "club_info_cache.json"
 CLUB_PAGE_BUDGET = int(__import__("os").environ.get("CLUB_PAGE_BUDGET", "450"))  # club pages fetched per run
 MAX_PLACE_LOOKUPS = 250  # per run, so a first run on a big list stays quick; the rest follow next run
@@ -418,6 +419,58 @@ def fetch_club_info(slugs, cache, budget):
     return fetched
 
 
+def drop_moved(matches, old, moved, today_iso):
+    """The source sometimes keeps a match's old date after it has been moved, so it is listed twice.
+    Within one competition a home side meets the same visitors once, so two scheduled dates means one is stale.
+    The stale date is, in order: one already recorded in data/moved_fixtures.json; one where a club has a different
+    match that day; one we were already showing when the other date is new. If none of those settles it, the earliest
+    date is kept and the match goes in the report to check by hand.
+    `moved` maps "gender|league|home|away" to {"now": date, "stale": [dates]} and is updated in place.
+    Returns (matches to keep, list of undecided matches)."""
+    def key(m):
+        return "|".join((m["gender"], m["league"], m["home"], m["away"]))
+
+    dates, busy, postponed, shown = {}, {}, set(), {}
+    for m in matches:
+        if m["status"] == "postponed":
+            postponed.add((key(m), m["date"]))
+            continue
+        if m["date"] < today_iso:
+            continue  # an old date left on the source site; past matches never show, so it can't clash
+        dates.setdefault(key(m), set()).add(m["date"])
+        for side in ("home", "away"):
+            busy.setdefault((m["gender"], m[side], m["date"]), set()).add(key(m))
+    for m in old:
+        if m["status"] != "postponed":
+            shown.setdefault(key(m), set()).add(m["date"])
+
+    drop, unsure = set(), []
+    for k, ds in dates.items():
+        rec = moved.get(k)
+        if len(ds) == 1:
+            # the real date has been played and only the stale one is left on the source site
+            d = next(iter(ds))
+            if rec and d in rec["stale"] and rec["now"] <= today_iso and (k, rec["now"]) not in postponed:
+                drop.add((k, d))
+            continue
+        gender, _, home, away = k.split("|")
+        left = set(ds)
+        for stale in (
+            set(rec["stale"]) if rec else set(),
+            {d for d in ds if any(busy[(gender, c, d)] - {k} for c in (home, away))},
+            shown.get(k, set()),
+        ):
+            if left - stale:
+                left -= stale
+        if len(left) > 1:
+            unsure.append(f"{home} v {away}: {', '.join(sorted(left))}")
+            left = {min(left)}
+        else:
+            moved[k] = {"now": min(left), "stale": sorted((set(rec["stale"]) if rec else set()) | (ds - left))}
+        drop |= {(k, d) for d in ds - left}
+    return [m for m in matches if m["status"] == "postponed" or (key(m), m["date"]) not in drop], unsure
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--html", help="parse a local HTML file instead of fetching")
@@ -582,6 +635,14 @@ def main():
                         kept += 1
                 report.setdefault(lg["id"], {})["carried_over_from_last_run"] = True
         report["carried_over_matches"] = kept
+    if not args.html:
+        try:
+            previous = json.loads((OUT / "fixtures.json").read_text())["matches"]
+        except (OSError, ValueError, KeyError):
+            previous = []
+        moved = json.loads(MOVED.read_text()) if MOVED.exists() else {}
+        placed, report["two_dates_unresolved"] = drop_moved(placed, previous, moved, datetime.now(timezone.utc).date().isoformat())
+        MOVED.write_text(json.dumps(moved, indent=1, sort_keys=True, ensure_ascii=False), encoding="utf-8")
     placed.sort(key=lambda f: (f["date"], f["time"] or "99:99", f["home"]))
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "fixtures.json").write_text(json.dumps({

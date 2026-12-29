@@ -31,3 +31,4 @@ Add an entry to `config/leagues.json` and add each club's ground to `config/grou
 - Postponed matches are kept in the data but hidden on the map and league pages.
 - Match dates and kick-off times change; the page tells visitors to check with the club.
 - Check the source site's terms before launching publicly.
+- When a match is moved, the source can list both dates. The build drops the old one and records it in `data/moved_fixtures.json`. Any it can't settle are listed under `two_dates_unresolved` in the report.

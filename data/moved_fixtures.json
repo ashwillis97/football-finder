@@ -1,0 +1,32 @@
+{
+ "men|Premier League|Aston Villa|AFC Bournemouth": {
+  "now": "2027-02-09",
+  "stale": [
+   "2027-02-10"
+  ]
+ },
+ "men|Premier League|Crystal Palace|Brentford": {
+  "now": "2027-02-09",
+  "stale": [
+   "2027-02-10"
+  ]
+ },
+ "men|Premier League|Hull City|Sunderland": {
+  "now": "2027-02-09",
+  "stale": [
+   "2027-02-10"
+  ]
+ },
+ "men|Premier League|Manchester United|Brighton & Hove Albion": {
+  "now": "2027-02-09",
+  "stale": [
+   "2027-02-10"
+  ]
+ },
+ "men|Spartan South Midlands Premier|Biggleswade United|Harlow Town": {
+  "now": "2027-03-09",
+  "stale": [
+   "2027-01-09"
+  ]
+ }
+}
