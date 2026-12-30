@@ -1,6 +1,6 @@
 {
  "premier-league": {
-  "fixtures": 214,
+  "fixtures": 211,
   "months": {
    "january": 49,
    "february": 45,
@@ -13,7 +13,7 @@
   "unlocated": []
  },
  "championship": {
-  "fixtures": 276,
+  "fixtures": 264,
   "months": {
    "january": 60,
    "february": 60,
@@ -26,7 +26,7 @@
   "unlocated": []
  },
  "league-one": {
-  "fixtures": 298,
+  "fixtures": 286,
   "months": {
    "january": 67,
    "february": 61,
@@ -39,7 +39,7 @@
   "unlocated": []
  },
  "league-two": {
-  "fixtures": 297,
+  "fixtures": 285,
   "months": {
    "january": 64,
    "february": 64,
@@ -52,7 +52,7 @@
   "unlocated": []
  },
  "national-league": {
-  "fixtures": 263,
+  "fixtures": 260,
   "months": {
    "january": 67,
    "february": 73,
@@ -64,7 +64,7 @@
   "unlocated": []
  },
  "national-league-north": {
-  "fixtures": 266,
+  "fixtures": 265,
   "months": {
    "january": 70,
    "february": 75,
@@ -88,9 +88,9 @@
   "unlocated": []
  },
  "northern-premier-league-premier-division": {
-  "fixtures": 198,
+  "fixtures": 196,
   "months": {
-   "january": 65,
+   "january": 64,
    "february": 44,
    "march": 55,
    "april": 33
@@ -100,10 +100,10 @@
   "unlocated": []
  },
  "isthmian-football-league-premier-division": {
-  "fixtures": 206,
+  "fixtures": 207,
   "months": {
    "january": 61,
-   "february": 57,
+   "february": 58,
    "march": 55,
    "april": 33
   },
@@ -184,7 +184,7 @@
   "unlocated": []
  },
  "isthmian-football-league-south-central-division": {
-  "fixtures": 202,
+  "fixtures": 201,
   "months": {
    "january": 58,
    "february": 55,
@@ -208,7 +208,7 @@
   "unlocated": []
  },
  "southern-football-league-division-one-central": {
-  "fixtures": 192,
+  "fixtures": 191,
   "months": {
    "january": 58,
    "february": 45,
@@ -232,7 +232,7 @@
   "unlocated": []
  },
  "combined-counties-league-premier-division-north": {
-  "fixtures": 162,
+  "fixtures": 161,
   "months": {
    "january": 51,
    "february": 41,
@@ -244,7 +244,7 @@
   "unlocated": []
  },
  "combined-counties-league-premier-division-south": {
-  "fixtures": 156,
+  "fixtures": 155,
   "months": {
    "january": 52,
    "february": 40,
@@ -304,7 +304,7 @@
   "unlocated": []
  },
  "northern-counties-east-league-premier-division": {
-  "fixtures": 137,
+  "fixtures": 136,
   "months": {
    "january": 45,
    "february": 43,
@@ -340,7 +340,7 @@
   "unlocated": []
  },
  "united-counties-league-premier-division-north": {
-  "fixtures": 130,
+  "fixtures": 129,
   "months": {
    "january": 43,
    "february": 31,
@@ -380,10 +380,10 @@
   "carried_over_from_last_run": true
  },
  "northern-league-division-two": {
-  "fixtures": 140,
+  "fixtures": 139,
   "months": {
-   "january": 45,
-   "february": 33,
+   "january": 44,
+   "february": 34,
    "march": 32,
    "april": 29
   },
@@ -416,7 +416,7 @@
   "unlocated": []
  },
  "united-counties-league-division-one": {
-  "fixtures": 203,
+  "fixtures": 201,
   "months": {
    "january": 63,
    "february": 50,
@@ -536,5 +536,6 @@
  "bad_postcodes": [
   "JE2 4LF"
  ],
- "carried_over_matches": 0
+ "carried_over_matches": 0,
+ "two_dates_unresolved": []
 }
