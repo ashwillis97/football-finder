@@ -1,4 +1,10 @@
 {
+ "men|League One|Burton Albion|Blackpool": {
+  "now": "2027-02-02",
+  "stale": [
+   "2027-01-08"
+  ]
+ },
  "men|Premier League|Aston Villa|AFC Bournemouth": {
   "now": "2027-02-09",
   "stale": [
