@@ -1,6 +1,6 @@
 {
  "premier-league": {
-  "fixtures": 200,
+  "fixtures": 198,
   "months": {
    "february": 41,
    "march": 30,
@@ -12,7 +12,7 @@
   "unlocated": []
  },
  "championship": {
-  "fixtures": 263,
+  "fixtures": 252,
   "months": {
    "february": 60,
    "march": 60,
@@ -24,7 +24,7 @@
   "unlocated": []
  },
  "league-one": {
-  "fixtures": 288,
+  "fixtures": 279,
   "months": {
    "february": 63,
    "march": 63,
@@ -36,7 +36,7 @@
   "unlocated": []
  },
  "league-two": {
-  "fixtures": 286,
+  "fixtures": 276,
   "months": {
    "february": 65,
    "march": 61,
@@ -59,7 +59,7 @@
   "unlocated": []
  },
  "national-league-north": {
-  "fixtures": 265,
+  "fixtures": 266,
   "months": {
    "february": 75,
    "march": 72,
@@ -125,14 +125,14 @@
   "unlocated": []
  },
  "northern-premier-league-east-division": {
-  "fixtures": 175,
+  "fixtures": 176,
   "months": {
    "february": 40,
    "march": 50,
    "april": 30
   },
-  "clubs": 21,
-  "missing_grounds": 0,
+  "clubs": 22,
+  "missing_grounds": 1,
   "unlocated": []
  },
  "northern-premier-league-midlands-division": {
@@ -248,7 +248,7 @@
  "essex-senior-league": {
   "fixtures": 163,
   "months": {
-   "february": 43,
+   "february": 42,
    "march": 41,
    "april": 29
   },
@@ -268,9 +268,9 @@
   "unlocated": []
  },
  "northern-league-division-one": {
-  "fixtures": 143,
+  "fixtures": 144,
   "months": {
-   "february": 34,
+   "february": 35,
    "march": 35,
    "april": 28
   },
@@ -466,17 +466,17 @@
   "unlocated": []
  },
  "fa-vase": {
-  "fixtures": 13,
+  "fixtures": 14,
   "months": {},
-  "clubs": 26,
+  "clubs": 27,
   "missing_grounds": 3,
   "unlocated": []
  },
  "womens-fa-cup": {
-  "fixtures": 16,
+  "fixtures": 6,
   "months": {},
-  "clubs": 32,
-  "missing_grounds": 1,
+  "clubs": 12,
+  "missing_grounds": 0,
   "unlocated": []
  },
  "womens-league-cup": {
@@ -487,7 +487,7 @@
   "unlocated": []
  },
  "club_pages": {
-  "fetched_this_run": 49,
+  "fetched_this_run": 0,
   "not_yet_fetched": 0,
   "page_has_no_ground_info": []
  },
